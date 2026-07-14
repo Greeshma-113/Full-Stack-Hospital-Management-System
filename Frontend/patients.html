@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLine - Patient Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-hospital-alt"></i>
+            <span>CareLine HMS</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Admin Dashboard</a></li>
+            <li class="active"><a href="patients.html"><i class="fas fa-user-injured"></i> Patients</a></li>
+            <li><a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a></li>
+            <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="records.html"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing & Payments</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2026 CareLine HMS</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Patient Directory & Registration</h1>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">Super Admin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="grid-content split">
+                <!-- Registration Form Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-plus" style="color:var(--primary); margin-right:8px;"></i>Register New Patient</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="patientForm">
+                            <div class="form-group">
+                                <label>Patient ID (Optional)</label>
+                                <input type="number" class="form-control" name="patient_id" placeholder="e.g. 101 (Auto if blank)">
+                            </div>
+                            <div class="form-group">
+                                <label>Patient Name</label>
+                                <input type="text" class="form-control" name="patient_name" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-row two-col">
+                                <div class="form-group">
+                                    <label>Age</label>
+                                    <input type="number" class="form-control" name="age" placeholder="Age" min="0" max="130" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select class="form-control" name="gender" required>
+                                        <option value="">-- Select --</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row two-col">
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="text" class="form-control" name="phone" placeholder="Phone number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" class="form-control" name="email" placeholder="email@address.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Blood Group</label>
+                                <select class="form-control" name="blood_group" required>
+                                    <option value="">-- Choose Blood Group --</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Residential Address</label>
+                                <textarea class="form-control" name="address" placeholder="Residential details..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-check"></i> Register Patient
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Patient Database List Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-database" style="color:var(--secondary); margin-right:8px;"></i>Patient Directory Database</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search and filter -->
+                        <div class="search-bar">
+                            <input type="text" class="form-control" id="searchPatient" oninput="filterPatients()" placeholder="Search patient by ID, name, or phone number...">
+                            <button class="btn btn-secondary" onclick="loadPatients()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Gender</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Blood</th>
+                                        <th>Address</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsList">
+                                    <tr>
+                                        <td colspan="9" style="text-align:center;">Loading patient directories...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

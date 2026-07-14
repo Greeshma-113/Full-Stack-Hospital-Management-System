@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLine - Clinical Appointments</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-hospital-alt"></i>
+            <span>CareLine HMS</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Admin Dashboard</a></li>
+            <li><a href="patients.html"><i class="fas fa-user-injured"></i> Patients</a></li>
+            <li><a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a></li>
+            <li class="active"><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="records.html"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing & Payments</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2026 CareLine HMS</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Appointment Scheduling Portal</h1>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">Super Admin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="grid-content split">
+                <!-- Book Appointment Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-plus" style="color:var(--primary); margin-right:8px;"></i>Schedule Appointment</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="appointmentForm">
+                            <div class="form-group">
+                                <label>Appointment ID (Optional)</label>
+                                <input type="number" class="form-control" name="appointment_id" placeholder="e.g. 301 (Auto if blank)">
+                            </div>
+                            <div class="form-group">
+                                <label>Select Registered Patient</label>
+                                <select class="form-control patient-dropdown" name="patient_name" required>
+                                    <option value="">Loading patient list...</option>
+                                </select>
+                                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Patient must be registered in the <a href="patients.html">Patients Directory</a> first.</p>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Medical Consultant</label>
+                                <select class="form-control doctor-dropdown" name="doctor_name" required>
+                                    <option value="">Loading doctors list...</option>
+                                </select>
+                                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Doctor must be registered in the <a href="doctors.html">Doctors Registry</a> first.</p>
+                            </div>
+                            <div class="form-row two-col">
+                                <div class="form-group">
+                                    <label>Consultation Date</label>
+                                    <input type="date" class="form-control" name="appointment_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Time</label>
+                                    <input type="time" class="form-control" name="appointment_time" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Initial Status</label>
+                                <select class="form-control" name="appointment_status" required>
+                                    <option value="Scheduled" selected>Scheduled</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-check"></i> Book Appointment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Appointment Database Logs -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-alt" style="color:var(--secondary); margin-right:8px;"></i>Appointment Schedules Log</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search and filter -->
+                        <div class="search-bar">
+                            <input type="text" class="form-control" id="searchAppointment" oninput="filterAppointments()" placeholder="Search by patient, doctor, or status (e.g. Scheduled, Completed, Cancelled)...">
+                            <button class="btn btn-secondary" onclick="loadAppointments(); populateDropdowns();"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Appt ID</th>
+                                        <th>Patient Name</th>
+                                        <th>Doctor Name</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsList">
+                                    <tr>
+                                        <td colspan="7" style="text-align:center;">Loading appointments catalog...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

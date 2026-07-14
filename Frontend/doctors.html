@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLine - Doctor Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-hospital-alt"></i>
+            <span>CareLine HMS</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Admin Dashboard</a></li>
+            <li><a href="patients.html"><i class="fas fa-user-injured"></i> Patients</a></li>
+            <li class="active"><a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a></li>
+            <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="records.html"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing & Payments</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2026 CareLine HMS</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Doctor Directory & Management</h1>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">Super Admin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="grid-content split">
+                <!-- Doctor Form Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-md" style="color:var(--primary); margin-right:8px;"></i>Register Doctor Profile</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="doctorForm">
+                            <div class="form-group">
+                                <label>Doctor ID (Optional)</label>
+                                <input type="number" class="form-control" name="doctor_id" placeholder="e.g. 201 (Auto if blank)">
+                            </div>
+                            <div class="form-group">
+                                <label>Doctor Name</label>
+                                <input type="text" class="form-control" name="doctor_name" placeholder="Dr. First Last" required>
+                            </div>
+                            <div class="form-row two-col">
+                                <div class="form-group">
+                                    <label>Specialization</label>
+                                    <input type="text" class="form-control" name="specialization" placeholder="e.g. Cardiologist" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Department</label>
+                                    <input type="text" class="form-control" name="department" placeholder="e.g. Cardiology" required>
+                                </div>
+                            </div>
+                            <div class="form-row three-col">
+                                <div class="form-group">
+                                    <label>Experience (Years)</label>
+                                    <input type="number" class="form-control" name="experience" placeholder="e.g. 10" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="text" class="form-control" name="phone" placeholder="Phone Number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Consultation Fee (₹)</label>
+                                    <input type="number" class="form-control" name="consultation_fee" placeholder="Fee in INR" min="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-check"></i> Register Doctor
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Doctor Database Directory List Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-id-card-alt" style="color:var(--secondary); margin-right:8px;"></i>Medical Specialists Registry</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search and Filter -->
+                        <div class="search-bar">
+                            <input type="text" class="form-control" id="searchDoctor" oninput="filterDoctors()" placeholder="Search doctor by name, specialization, or department...">
+                            <button class="btn btn-secondary" onclick="loadDoctors()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Specialization</th>
+                                        <th>Department</th>
+                                        <th>Experience</th>
+                                        <th>Phone</th>
+                                        <th>Consultation Fee</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="doctorsList">
+                                    <tr>
+                                        <td colspan="8" style="text-align:center;">Loading medical registry...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

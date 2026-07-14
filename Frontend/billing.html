@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLine - Billing & Payments</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-hospital-alt"></i>
+            <span>CareLine HMS</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Admin Dashboard</a></li>
+            <li><a href="patients.html"><i class="fas fa-user-injured"></i> Patients</a></li>
+            <li><a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a></li>
+            <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="records.html"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+            <li class="active"><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing & Payments</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2026 CareLine HMS</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Hospital Invoicing & Billing</h1>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">Super Admin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="grid-content split">
+                <!-- Generate Bill Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-file-invoice" style="color:var(--primary); margin-right:8px;"></i>Generate New Invoice</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="billForm">
+                            <div class="form-group">
+                                <label>Bill ID (Optional)</label>
+                                <input type="number" class="form-control" name="bill_id" placeholder="e.g. 501 (Auto if blank)">
+                            </div>
+                            <div class="form-group">
+                                <label>Select Billed Patient</label>
+                                <select class="form-control patient-dropdown" name="patient_name" required>
+                                    <option value="">Loading patient registry...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Consulting Doctor (To Auto-fill Consultation Fee)</label>
+                                <select class="form-control doctor-dropdown" id="doctorSelectForBilling">
+                                    <option value="">Choose doctor profile...</option>
+                                </select>
+                            </div>
+                            <div class="form-row three-col">
+                                <div class="form-group">
+                                    <label>Consultation Fee (₹)</label>
+                                    <input type="number" class="form-control" name="consultation_fee" id="consultationFeeInput" placeholder="0" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Medicine Charge (₹)</label>
+                                    <input type="number" class="form-control" name="medicine_charge" id="medicineChargeInput" placeholder="0" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Laboratory Charge (₹)</label>
+                                    <input type="number" class="form-control" name="laboratory_charge" id="labChargeInput" placeholder="0" min="0" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Total Amount (Calculated - ₹)</label>
+                                <input type="number" class="form-control" name="total_amount" id="totalAmountInput" value="0" readonly style="background-color: var(--bg-main); font-weight:700; color: var(--primary);">
+                            </div>
+                            <div class="form-row two-col">
+                                <div class="form-group">
+                                    <label>Payment Method</label>
+                                    <select class="form-control" name="payment_method" required>
+                                        <option value="">-- Select Method --</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="UPI">UPI</option>
+                                        <option value="Credit Card">Credit Card</option>
+                                        <option value="Debit Card">Debit Card</option>
+                                        <option value="Insurance">Insurance</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Payment Status</label>
+                                    <select class="form-control" name="payment_status" required>
+                                        <option value="Paid">Paid</option>
+                                        <option value="Pending" selected>Pending</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-check"></i> Generate & Save Bill
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Invoice Log Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-history" style="color:var(--secondary); margin-right:8px;"></i>Transactions & Invoice Log</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search and Filter -->
+                        <div class="search-bar">
+                            <input type="text" class="form-control" id="searchBill" oninput="filterBills()" placeholder="Search by patient, invoice ID, or status (e.g. Paid, Pending)...">
+                            <button class="btn btn-secondary" onclick="loadBills(); populateDropdowns();"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Bill ID</th>
+                                        <th>Patient Name</th>
+                                        <th>Consultation Fee</th>
+                                        <th>Medicine</th>
+                                        <th>Laboratory</th>
+                                        <th>Total Amount</th>
+                                        <th>Method</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billsList">
+                                    <tr>
+                                        <td colspan="9" style="text-align:center;">Loading invoicing statements...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLine - Medical Records</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-hospital-alt"></i>
+            <span>CareLine HMS</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Admin Dashboard</a></li>
+            <li><a href="patients.html"><i class="fas fa-user-injured"></i> Patients</a></li>
+            <li><a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a></li>
+            <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li class="active"><a href="records.html"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing & Payments</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2026 CareLine HMS</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Patient Medical Records</h1>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">Super Admin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="grid-content split">
+                <!-- Add Medical Record Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-notes-medical" style="color:var(--primary); margin-right:8px;"></i>Add Medical Record</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="recordForm">
+                            <div class="form-group">
+                                <label>Record ID (Optional)</label>
+                                <input type="number" class="form-control" name="record_id" placeholder="e.g. 401 (Auto if blank)">
+                            </div>
+                            <div class="form-group">
+                                <label>Patient Name</label>
+                                <select class="form-control patient-dropdown" name="patient_name" required>
+                                    <option value="">Loading patients...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Doctor In Charge</label>
+                                <select class="form-control doctor-dropdown" name="doctor_name" required>
+                                    <option value="">Loading doctors...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Diagnosis Detail</label>
+                                <input type="text" class="form-control" name="diagnosis" placeholder="e.g. High Blood Pressure, Influenza" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Prescription & Medicines</label>
+                                <textarea class="form-control" name="prescription" placeholder="e.g. Tablet A - Once Daily after meals" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Treatment Protocol / Plan</label>
+                                <textarea class="form-control" name="treatment" placeholder="e.g. Regular monitoring, Bed rest for 3 days" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Visit Date</label>
+                                <input type="date" class="form-control" name="visit_date" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-check"></i> Save Record
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Medical Records Registry Database -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-folder-open" style="color:var(--secondary); margin-right:8px;"></i>Records Database Log</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search and Filter -->
+                        <div class="search-bar">
+                            <input type="text" class="form-control" id="searchRecord" oninput="filterRecords()" placeholder="Search records by patient name, doctor, or diagnosis detail...">
+                            <button class="btn btn-secondary" onclick="loadRecords(); populateDropdowns();"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Rec ID</th>
+                                        <th>Patient Name</th>
+                                        <th>Doctor Name</th>
+                                        <th>Diagnosis</th>
+                                        <th>Prescription</th>
+                                        <th>Treatment Plan</th>
+                                        <th>Visit Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recordsList">
+                                    <tr>
+                                        <td colspan="8" style="text-align:center;">Loading medical files...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

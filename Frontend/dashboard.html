@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLine - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-hospital-alt"></i>
+            <span>CareLine HMS</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="active"><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Admin Dashboard</a></li>
+            <li><a href="patients.html"><i class="fas fa-user-injured"></i> Patients</a></li>
+            <li><a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a></li>
+            <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="records.html"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing & Payments</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2026 CareLine HMS</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Hospital Command Center</h1>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">Super Admin</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Key statistics row -->
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <div class="stat-icon primary"><i class="fas fa-user-injured"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Patients</span>
+                        <span class="stat-value" id="totalPatients">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Doctors</span>
+                        <span class="stat-value" id="totalDoctors">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Today's Appts</span>
+                        <span class="stat-value" id="todayAppointments">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon secondary"><i class="fas fa-file-medical"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Medical Files</span>
+                        <span class="stat-value" id="totalRecords">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial summary row -->
+            <div class="grid-stats" style="margin-bottom: 40px;">
+                <div class="stat-card" style="border-left: 5px solid var(--success);">
+                    <div class="stat-icon success" style="background-color:rgba(16, 185, 129, 0.08);"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Settled Invoices Revenue</span>
+                        <span class="stat-value" id="totalRevenue" style="color:var(--success);">₹0</span>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 5px solid var(--warning);">
+                    <div class="stat-icon warning" style="background-color:rgba(245, 158, 11, 0.08);"><i class="fas fa-funnel-dollar"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Outstanding Balances</span>
+                        <span class="stat-value" id="pendingRevenue" style="color:var(--warning);">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Split layouts -->
+            <div class="contact-section" style="margin-bottom: 40px;">
+                <!-- Recent Activities feed -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-clock" style="color:var(--primary); margin-right:8px;"></i>Recent Appointments Activity</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="loadDashboardStats()"><i class="fas fa-sync-alt"></i> Reload</button>
+                    </div>
+                    <div class="card-body" id="recentActivityFeed" style="display:flex; flex-direction:column; gap:4px;">
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Fetching clinic entries...</p>
+                    </div>
+                </div>
+
+                <!-- Admin Quick Actions links -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-bolt" style="color:var(--accent); margin-right:8px;"></i>Quick Administrative Actions</h2>
+                    </div>
+                    <div class="card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <a href="patients.html" class="btn btn-secondary" style="justify-content: flex-start; padding: 20px;">
+                            <i class="fas fa-user-plus" style="color:var(--primary); font-size:1.25rem;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight:700;">Add Patient</div>
+                                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Register details</div>
+                            </div>
+                        </a>
+                        <a href="doctors.html" class="btn btn-secondary" style="justify-content: flex-start; padding: 20px;">
+                            <i class="fas fa-user-md" style="color:var(--success); font-size:1.25rem;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight:700;">Add Doctor</div>
+                                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Register profiles</div>
+                            </div>
+                        </a>
+                        <a href="appointments.html" class="btn btn-secondary" style="justify-content: flex-start; padding: 20px;">
+                            <i class="fas fa-calendar-check" style="color:var(--warning); font-size:1.25rem;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight:700;">Book Session</div>
+                                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Schedule appts</div>
+                            </div>
+                        </a>
+                        <a href="billing.html" class="btn btn-secondary" style="justify-content: flex-start; padding: 20px;">
+                            <i class="fas fa-file-invoice-dollar" style="color:var(--secondary); font-size:1.25rem;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight:700;">Invoice Bill</div>
+                                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Process claims</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
